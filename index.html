@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Fashion Boutique - Haute couture et prêt-à-porter moderne. Découvrez nos pièces exclusives.">
+    <title>Fashion Boutique | Atelier Digital</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Conteneur global pour les Toasts (Notifications) -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <header class="main-header">
+        <div class="navbar-container">
+            <a href="#" class="logo">FASHION.B</a>
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-item active">Accueil</a></li>
+                    <li><a href="#boutique" class="nav-item">Collections</a></li>
+                    <li><a href="#a-propos" class="nav-item">Atelier</a></li>
+                    <li><a href="#contact" class="nav-item">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="nav-actions">
+                <button class="icon-btn" id="accountBtn" aria-label="Compte">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                </button>
+                <button class="icon-btn relative" id="cartIconBtn" aria-label="Panier">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line></svg>
+                    <span id="cartCount" class="badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-wrapper">
+                <div class="hero-content">
+                    <span class="hero-tag">Édition Limitée — 2026</span>
+                    <h1>Redéfinir l'allure</h1>
+                    <p>Une esthétique minimaliste alliée à une confection d'avant-garde.</p>
+                    <div class="hero-cta">
+                        <a href="#boutique" class="btn-explore">Explorer la galerie</a>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=1200&auto=format&fit=crop" alt="Fashion avant-garde">
+            </div>
+        </section>
+
+        <!-- Section Boutique avec Filtres Dynamiques (JS-driven) -->
+        <section id="boutique" class="shop-section">
+            <div class="shop-header">
+                <h2>Le Catalogue</h2>
+                <div class="filter-tabs">
+                    <button class="filter-btn active" data-category="all">Tout voir</button>
+                    <button class="filter-btn" data-category="clothing">Prêt-à-porter</button>
+                    <button class="filter-btn" data-category="accessories">Accessoires</button>
+                </div>
+            </div>
+
+            <div class="products-grid" id="productsGrid">
+                <!-- Injecté dynamiquement par JS pour simuler une API ou rendu dynamique pro -->
+            </div>
+        </section>
+
+        <section id="a-propos" class="studio-section">
+            <div class="studio-grid">
+                <div class="studio-info">
+                    <span class="section-label">L'Atelier</span>
+                    <h3>Savoir-faire digital, rigueur artisanale.</h3>
+                    <p>Chaque pièce de notre collection fait l'objet d'un prototypage méticuleux. Notre processus fusionne le design d'interface moderne avec la coupe classique pour créer une expérience fluide, sur le web comme sur soi.</p>
+                </div>
+                <div class="studio-image">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=800" alt="Atelier de création">
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="connect-section">
+            <div class="connect-box">
+                <h2>Envie d'un accès privé ?</h2>
+                <p>Échangez directement avec notre équipe via nos canaux de communication cryptés ou sécurisés.</p>
+                <div class="connect-actions">
+                    <a href="https://wa.me/261326690414?text=Bonjour%20Fashion%20Boutique" target="_blank" class="conn-btn wa">
+                        <span>Canal WhatsApp Direct</span>
+                    </a>
+                    <a href="mailto:drazafindramalo@gmail.com" class="conn-btn mail">
+                        <span>Requête par E-mail</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer-pro">
+        <p>&copy; 2026 FASHION.B — Système d'Architecture Web Développé en Local.</p>
+    </footer>
+
+    <!-- Panier Latéral (Drawer) -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header-pro">
+            <h3>Votre Sélection</h3>
+            <button class="close-drawer" id="closeCartBtn">&times;</button>
+        </div>
+        <div class="cart-body-pro" id="cartItems"></div>
+        <div class="cart-footer-pro">
+            <div class="total-summary">
+                <span>Sous-total</span>
+                <span id="cartTotalValue">0,00 €</span>
+            </div>
+            <button class="btn-checkout-pro">Procéder au paiement crypté</button>
+        </div>
+    </div>
+
+    <!-- Modal Authentification -->
+    <div class="modal-overlay" id="authModalOverlay">
+        <div class="auth-card">
+            <button class="close-modal" id="closeAuthModal">&times;</button>
+            <div class="auth-header">
+                <button class="tab-toggle active" id="tabLogin">Connexion</button>
+                <button class="tab-toggle" id="tabRegister">Inscription</button>
+            </div>
+            <form id="formLogin" class="auth-form-pro active">
+                <input type="email" placeholder="Adresse e-mail" required>
+                <input type="password" placeholder="Mot de passe" required>
+                <button type="submit" class="btn-submit-pro">S'authentifier</button>
+            </form>
+            <form id="formRegister" class="auth-form-pro">
+                <input type="text" placeholder="Identifiant ou Nom complet" required>
+                <input type="email" placeholder="Adresse e-mail" required>
+                <input type="password" placeholder="Mot de passe robuste" required>
+                <button type="submit" class="btn-submit-pro">Générer le compte</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
